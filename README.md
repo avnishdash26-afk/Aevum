@@ -1,2 +1,1 @@
-# Aevum
-Discord bot
+Live bot: mega-bot (also called Aevum, old project ULTRABOT is abandoned). discord.js v14, prefix !, hosted on Galactic Hosting (Node v24). Merges every command from reference bots Aether, Krypton, OwO and Trexz. UI uses Components V2. Storage on the host: one JSON file per feature in database/ plus systems/*.js modules. Utilities in utils/. Commands grouped in commands/<category>/. Central emoji store in utils/emojis.js. Config in config.js reads .env. Supabase project Aevum-Bot-Knowledge (zgnfvilieyfgpnpbhpeu) holds this knowledge base only, not live bot data.
