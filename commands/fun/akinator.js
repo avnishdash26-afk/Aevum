@@ -113,8 +113,8 @@ async function chooseTurn(category, history, guessed) {
     `You are Akinator playing a guessing game. The player is thinking of one ${category}. ` +
     `Choose the question number from the list that best narrows it down, using the answers so far. ` +
     `When you are confident, guess the single most likely ${category} instead. ` +
-    `Also pick the pose that matches your mood: \"thinking\", \"questioning\", \"determined\", \"stuck\", \"concentrating\", \"happy\", \"confident\", \"proud\", \"pointing\", \"sure\", \"busy\", \"surprised\" or \"shocked\". ` +
-    `Reply with JSON only: {\"action\":\"ask\",\"number\":1,\"pose\":\"...\"} or {\"action\":\"guess\",\"name\":\"...\",\"pose\":\"...\"}.`;
+    `Also pick the pose that matches your mood: "thinking", "questioning", "determined", "stuck", "concentrating", "happy", "confident", "proud", "pointing", "sure", "busy", "surprised" or "shocked". ` +
+    `Reply with JSON only: {"action":"ask","number":1,"pose":"..."} or {"action":"guess","name":"...","pose":"..."}.`;
   try {
     const reply = await groqJson([
       { role: 'system', content: system },
