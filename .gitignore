@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+database/premium.json
+database/premium.json.bak
+database/premium.json.journal
+database/premium.json.tmp
