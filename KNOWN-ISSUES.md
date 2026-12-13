@@ -1,0 +1,10 @@
+- Music: YouTube bot-check blocks playback. Add YOUTUBE_COOKIE to .env (user to test later). Music is paused.
+- waifu.pics DNS blocked on Galactic Hosting. Use nekos.best or gifukai.com instead.
+- npm audit: tar transitive warnings, install-time only, deferred (package.json overrides when needed).
+- canvas needs npm rebuild canvas on the host (fixed by user).
+- Delete nettest.js and nara-models.js from server (temporary files).
+- lick has no free gif source. Dropped for now.
+- setuplist function unknown, ask user.
+- 2048 and tictactoe use canvas/buttons; tictactoe X/O emojis fall back to unicode until tttX/tttO are added to utils/emojis.js.
+- giveaway: only gcreate built. gend, greroll, glist, setgiveaway pending.
+- Mathjs must be installed on host: npm install mathjs.
