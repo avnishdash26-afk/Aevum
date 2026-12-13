@@ -1,0 +1,84 @@
+# PREMIUM + SPECIAL FRIEND SYSTEM — LIVING PLANNING DOCUMENT
+Last updated: 2026-10-19
+
+## Maintenance and safety
+- This is the canonical living plan. Add agreed requirements without deleting unrelated ones; edit a requirement in place when decisions change; remove obsolete requirements only when explicitly removed. Latest explicit user decision wins.
+- User requires that no bot file be changed without permission. The user has asked to continue building this Premium system; unrelated files/features remain protected.
+- Inspect current versions before edits. Never claim a save, test, or deployment succeeded unless verified. Never ship malformed or truncated files.
+
+## Architecture and storage
+- Existing bot: Discord.js v14, prefix commands, config.prefix, config.ownerId from OWNER_ID, category folders under commands, global interaction handler.
+- Hosting runs one bot process. Premium/SF runtime data uses dedicated JSON storage, not Supabase runtime storage. Supabase public.bot_files is authorized only for this premium.txt planning record. No schema changes, feature tables, or unrelated row changes.
+- Use one dedicated Premium JSON state file to keep related state in one atomic snapshot. Central manager must serialize writes, validate state, atomically replace the state file, keep a backup, and recover safely with a journal. Preserve state across restarts; do not migrate unrelated JSON.
+- Use Discord Components V2 where supported. Do not change utils/mathParser.js.
+
+## Core system
+- Add central manager with isPremium(guildId), status, activation, extension, removal, expiry cleanup, activator tracking, and membership reconciliation.
+- Premium is per guild; SF status alone never grants Premium. Future Premium commands use the central check.
+- Make !math Premium-only in commands/utility/math.js without rewriting the parser.
+- Preserve all unrelated commands and systems (AFK, uptime, membercount, activity, games, music, moderation, rules, giveaways, utility commands, etc.).
+- No dedicated help command was found in the current file inventory. Add a minimal general help command if needed, without exposing private SF management commands.
+
+## Owner-only commands
+Owner checks use config.ownerId; Administrator permissions are not a substitute.
+- !add-special-friend <user ID or mention>: reject duplicate active SFs without regenerating a code; otherwise add SF, generate unique cryptographically secure exactly-six-character redeem code, store only current code, and DM it only to the SF.
+- !remove-special-friend <user ID or mention>: remove SF, invalidate code, cancel that user's pending approvals, do not notify removed user. Premium already activated by them continues under lifecycle rules.
+- !special-friend-list: owner-only DM of SF display name/ID, status, date added, current code, and currently active Premium guilds with IDs and remaining time/permanent status. No history, never public.
+- !resetredeem: SF-only, hidden from normal help. DM Confirm/Reject buttons expiring in 2 minutes; only SF can click. Confirm rotates and privately DMs new code; Reject preserves it; timeout disables buttons. DM failure never falls back to public disclosure.
+- !pplist: owner-only DM of currently permanent Premium guilds with server name/ID, activator, activation date; no history.
+- !removepremium <guild ID>: owner-only; remove temporary/permanent Premium immediately, cancel pending requests for guild, notify current owner “Premium has ended” without internal details.
+- !ownerhelp: owner-only private help for owner commands.
+- !enablepremium <duration>: owner-only, server-only. General help may mention it but must not disclose SF free-access details or show private SF management commands.
+
+## Redeem security
+- Generate unique codes with Node crypto; codes are reusable, not one-time.
+- If a non-owner submits another SF's valid current code, reject without revealing identity, rotate the leaked code, and DM replacement only to actual SF. A fake code must not rotate any code.
+- Five wrong attempts trigger one-hour lockout. Give vague response that doesn't reveal whether code/user exists; clean old attempts.
+- Never log codes or expose them in server messages or DM-failure fallbacks.
+
+## Duration and owner activation
+- !enablepremium <duration> activates/extends directly without code/modal/DM confirmation/guild-owner approval, subject to extension rules.
+- Accept positive whole-number s, m, h, d, w, mo, y; 1mo=30 days, 1y=365 days. permanent/infinite mean permanent. Reject missing, malformed, zero, negative, decimal, or unsupported duration.
+- Temporary Premium may extend only when remaining time is strictly under 10 days; exactly 10 days is ineligible. Add extension to existing expiry. Expired Premium is inactive and starts from now.
+- Permanent Premium cannot be downgraded or extended with temporary duration. Eligible temporary Premium can convert to permanent.
+- No payment/payout/real-money processing; design may be ready for future paid activation.
+
+## SF activation and approval
+- Activation requires active SF. Check guild and extension eligibility before asking for code. If at least 10 days remain, reject before code entry.
+- Collect code privately using a modal/private interaction. Never show code in confirmation. Guild owner means guild.ownerId, not Administrator.
+- If SF owns the guild: valid code then private DM Confirm/Reject; confirmation activates directly.
+- If SF is not guild owner: valid code then private DM Confirm/Reject. SF confirmation expires after 2 minutes; only SF can click. On confirmation, edit the DM to say the request was sent and wait indefinitely for owner approval.
+- Confirmation includes guild name/ID, duration, requester, and whether owner approval is needed, never the code. Rejection/timeout does not activate. DM failure must not disclose sensitive data publicly.
+- Owner DM includes guild name/ID, duration, SF name/ID, current guild-owner info. Owner must reply directly to that exact message with case-insensitive confirm/reject. Track exact message ID and unique request ID; multiple requests independent. Ignore standalone confirm/reject and unrelated replies. Only config.ownerId can approve.
+- Owner approval requests do not expire and persist across restart. Before approval, revalidate request pending, bot in guild, SF active and in guild, and extension eligibility. Approval activates/notifies SF/deletes request; rejection does not activate, leaves code unchanged, notifies SF/deletes request.
+- Invalidate pending request if SF removed, SF leaves target guild, bot leaves guild, or request becomes impossible.
+
+## Lifecycle
+- Store activating SF for each Premium guild. If they leave that guild, remove Premium immediately and notify current guild owner.
+- Reconcile membership at startup/relevant checks to catch missed guildMemberRemove events. Deleted/unavailable SF accounts and offline status do not cancel Premium.
+- Guild ownership changes do not cancel Premium; fetch current owner when notifying.
+- Bot leaving guild does not pause expiry or immediately delete Premium. On rejoin/detection, process expiry; permanent Premium remains permanent.
+- Natural expiry deletes record and notifies current owner. Manual removal cancels pending guild requests and notifies current owner that Premium ended.
+
+## Integration and delivery
+- Extend interaction handling without breaking existing giveaway/rules controls. Validate actor, request ownership, expiry, SF status, guild membership, owner identity; never trust custom IDs alone.
+- index.js currently ignores DMs; add a narrow handler for the owner's reply to the exact approval message while preserving other DM behavior.
+- Keep secrets out of source control; no hardcoded keys; never log redeem codes.
+- Test JavaScript with node --check where available, parse JSON, and run focused logic tests. Clearly say what was/wasn't tested; don't claim production-ready/deployed without verification.
+- Deliver complete source for every changed/new file in chat, exact destination path, and new/replacement status. Include setup, environment requirements without secrets, future Premium command integration, and tests.
+
+## Minimum test plan
+SF add/duplicate/remove/list/reset Confirm/Reject/timeout; valid/fake/leaked code; five-attempt lockout; private delivery/no public leaks; owner activation; SF-owned/non-owner activation; approval/rejection/multiple requests/restart/invalidation; temp/permanent conversion; extension >, <, and exactly 10 days; invalid durations; DM failure; SF leaves guild; removed/unavailable SF; ownership changes; bot leaves/rejoins; expiry/manual removal; permissions/help visibility; Components V2 compatibility; interaction isolation; existing commands preserved.
+
+
+## Confirmed implementation details
+- The Special Friend activation command is `!redeempremium <duration>` with `!activatepremium` and `!claimpremium` aliases. Code entry and SF confirmation happen privately in DMs.
+- A dedicated `commands/utility/help.js` is being added because no existing help command file was present. Public help lists `!ownerhelp` as bot-owner-only and omits private SF-management commands and `!resetredeem`.
+- Owner DM approval replies require the Discord DirectMessages gateway intent and Channel partial; these are added narrowly while preserving existing guild message handling.
+- The Premium check also runs for active math learning-centre interactions so an already-open math panel does not bypass Premium expiry. The math parser remains unchanged.
+
+## Additional lifecycle and recovery safeguards
+- When the bot owner extends or converts a Special Friend-activated Premium record, preserve the original Special Friend activator/source so a later verified departure still follows the original lifecycle rule. Removing that user from the Special Friend list must not revoke existing Premium.
+- Membership-removal reconciliation uses a forced user fetch: confirmed user deletion/unavailability does not revoke Premium, while a verified existing account that left the guild does. Transient API errors preserve Premium until verification succeeds.
+- On restart, restore timers for unexpired private confirmation/reset prompts; stale prompts are disabled without overwriting an already-decided message.
+- Special Friend and permanent-Premium list DMs report delivery failure truthfully and never fall back to posting private details publicly. Long Special Friend lists are chunked by line to respect Discord message limits.
