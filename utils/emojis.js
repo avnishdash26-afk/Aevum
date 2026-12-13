@@ -1,0 +1,118 @@
+// ========================================
+// CENTRAL EMOJI STORE
+// Import this anywhere: const EMOJIS = require('../../utils/emojis');
+// Use like: `${EMOJIS.moon} You are now AFK`
+// ========================================
+
+module.exports = {
+  // Status / actions
+  tick: '<:Tick:1532335433344618506>',
+  cross: '<:cross:1532333292639092848>',
+  cross2: '<:cross_1:1532334574154289225>',
+  warn: '<:warn:1532332458350215189>',
+  ban: '<:ban_icon:1534024968818655252>',
+  antinuke: '<:antinuke:1532336701824041083>',
+
+  // AFK / time / presence
+  moon: '<a:HC_RRmoon:1426450013084454932>',
+  clock: '<a:stats:1532332219782402189>',
+  arrow: '<a:Arrow_red:1532658474486468769>',
+  arrowLine: '<a:arrow_arrow:1423043939023196170>',
+
+  // Decorative
+  crown: '<:crown:1532325727486214266>',
+  crownBlack: '<a:black_crown:1425412030839525427>',
+  crownGold: '<:Rz_crown:1532867938816626688>',
+  star: '<a:STAR:1532326187894833263>',
+  starWhite: '<a:R_white_stars:1532337144155213874>',
+  sparkles: '<a:white_sparkles:1423438698401501295>',
+  badge: '<a:badge:1532323170487500973>',
+  staff: '<:IconStaff:1534024867278749909>',
+  owner: '<a:owner:1532867251777048726>',
+  legit: '<a:legit:1439507160496083008>',
+
+  // Hearts
+  heart: '<a:White_heart:1426449760021123103>',
+  heartArrow: '<a:HeartArrowBlue:1533566817849704618>',
+  heartFire: '<:fireheart:1532326818294530140>',
+  heartBlack: '<a:black_heart:1425411885708214355>',
+  heartGrey: '<:heartgrey:1425408777561047040>',
+  heartWhiteIly: '<:white_ily:1423709843188879492>',
+
+  // Utility / misc
+  bot: '<:Bot_Icon:1534025568696139858>',
+  vc: '<:vc:1423448575248961586>',
+  ticket: '<:em_ticket:1532336098200784957>',
+  ticketPaid: '<:PaidTicket:1532336099634974841>',
+  tickets: '<:tickets:1532335642934247566>',
+  event: '<:icon_event:1534025448567083168>',
+  image: '<:icon_image:1534025572143861962>',
+  dev: '<:icons_dev:1534024638718283937>',
+  sword: '<:Sword:1532324909479497859>',
+  ninjaStar: '<:bs_ninjastar:1532328818285481995>',
+  electro: '<:electro:1532330750823759983>',
+  giveaway: '<a:giveaway:1423448510585376808>',
+  dot: '<:dot_hrt:1423037662415028274>',
+  flower: '<a:flowers:1426449806641074248>',
+  flowerDot: '<:lyf_flowerdot:1520211256320196628>',
+  flowerGlowy: '<:lyf_flower_glowy:968820631950983178>',
+  dollar: '<:lyf_dollar:1002154575454801961>',
+  dollarSign: '<:lyf_dollarsign:1047412838387417129>',
+  envelope: '<a:lyf_envelop:856617848390418452>',
+  chat: '<a:chat:1423448502540959765>',
+  checkMark: '<a:check_mark:1425412108052594761>',
+  bd: '<a:BD_TICK5:1532334976081592461>',
+  bow: '<:003_blackbow:1425408779914055781>',
+  butterflyBlack: '<a:blackbutterfly:1425408778576330823>',
+  kitty: '<:Black_Hello_kitty:1425079278399393834>',
+  b: '<:B_:1425408772716761129>',
+  curvedLine: '<a:ET_curved_line:1423045008302538835>',
+  lcStar: '<a:LC_star:1423438871571468462>',
+  bSparkle: '<:b_sparkle:1423038777177276577>',
+  dragon: '<:dragon_master:1425411848056082523>',
+  jhatka: '<a:kala_bijli_ka_jhatka:1425411932999127070>',
+  titli: '<a:kali_titli:1425411955207831573>',
+  maut: '<a:maut_ka_saudagar:1425411761066082355>',
+  crownCrown: '<:crown_crown:1058012961047838750>',
+  crowns: '<a:crowns:991735309752619098>',
+  crown2: '<a:crown:1198873233169068122>',
+  m9crown: '<:M_9Crown:1460339043249164539>',
+  jungwad: '<:jungwad_icon:1534025453084606464>',
+  utility6: '<a:utility6:1532324835370209292>',
+
+  // icon3 (three variants, kept distinct since source had duplicated names)
+  icon3a: '<:icon3:1534026623270256730>',
+  icon3b: '<:icon3:1534026773396717702>',
+  icon3c: '<:icon3:1534026777066868837>',
+  icon1ms: '<:icon_1ms:1534024622331396220>',
+  icon23: '<:icon_23:1534025220195614830>',
+  icon26: '<:icon_26:1534025217540624485>',
+
+  // Maths topics (used by the Maths Learning Centre select menu)
+  thirdRoot: '<a:3rdroot:1563418044875935804>',
+  legionFraction: '<:Legion_fraction:1563389314119897269>',
+  math4thRoot: '<:Math4thRoot:1563414234946211970>',
+  maths: '<a:Maths:1563387703872061521>',
+  square: '<a:Square:1561220652973949060>',
+  trigonometry: '<:Trigonometry:1563390791223877632>',
+  algebra: '<:algebra:1563388728817360989>',
+  comparison: '<:comparison:1563463351126986822>',
+  constantsPie: '<:constants_pie:1563458940677918770>',
+  cubecraft: '<a:cubecraft_logo2222:1561961632781828126>',
+  fifthRoot: '<:fifthroot:1563414375371378782>',
+  fifth: '<:fifth:1563386385329557558>',
+  fourth: '<:fourth:1563386165854339272>',
+  inverseTrigonometry: '<:inversetrigonometry:1563457069107908678>',
+  logarithm: '<:logarithm:1563457809272668210>',
+  power: '<a:power:1563388350235283476>',
+  squareRoot: '<a:squareroot:1563456672926662766>',
+  statistics: '<a:statistics:1563808471508586496>',
+  derivatives: '<:derivatives:1563796415178735697>',
+  guide: '<:guide:1563815504982835290>',
+  integrals: '<:integrals:1563798958998953984>',
+  limits: '<:limits:1563804371412848660>',
+  logics: '<:logics:1563794458456100886>',
+  probability: '<:probability:1563809930790838353>',
+  summation: '<:summetion:1563806753316143235>',
+  naruhodo: '<a:naruhodo:1563820566400729291>'
+};
