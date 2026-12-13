@@ -13,7 +13,7 @@ function createStore({ dir, maxBytes = DEFAULT_MAX_BYTES }) {
 
   const fileName = (category, n) => `${category}-${String(n).padStart(4, '0')}.jsonl`;
   const filesOf = category => fs.readdirSync(dir)
-    .filter(f => new RegExp(`^${category}-\\d{4}\.jsonl$`).test(f))
+    .filter(f => new RegExp(`^${category}-\\d{4}\\.jsonl$`).test(f))
     .sort();
   const numberOf = f => parseInt(f.match(/-(\d{4})\.jsonl$/)[1], 10);
 
