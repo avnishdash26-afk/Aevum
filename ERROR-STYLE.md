@@ -1,0 +1,1 @@
+Bare command with no input: bold usage panel with the command syntax and a short description. Bad input: one line, cross emoji, pipe, reason. Interactive errors: buttons where a retry or next step makes sense. Never just say invalid expression. Say what was wrong and how to fix it.
